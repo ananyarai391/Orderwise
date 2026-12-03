@@ -1,0 +1,174 @@
+{
+  "dataset": "dataco-supply-chain",
+  "source": {
+    "title": "DataCo Smart Supply Chain for Big Data Analysis",
+    "publisher": "Mendeley Data",
+    "version": 5,
+    "doi": "10.17632/8gx2fvg2k6.5",
+    "url": "https://data.mendeley.com/datasets/8gx2fvg2k6/5",
+    "license": "CC BY 4.0",
+    "citation": "Constante, F., Silva, F., & Pereira, A. (2019). DataCo Smart Supply Chain for Big Data Analysis. Mendeley Data, V5.",
+    "file": "DataCoSupplyChainDataset.csv (SHA-256 fa6d022e…0aa6, matches publisher)",
+    "rawRows": 180519,
+    "usedRows": 19942,
+    "context": "B2C e-commerce order lines of a sporting-goods & apparel retailer. Used ONLY as a proxy for schedule-adherence variability of a shipping leg; it is not export sea-freight data."
+  },
+  "cleaning": [
+    "Filtered to Department Name = \"Apparel\" and Market in (Europe, USCA) — the ORDERWISE buyer markets.",
+    "Excluded \"Shipping canceled\" rows (no delivery outcome).",
+    "Delay = Days for shipping (real) − Days for shipment (scheduled). Customer columns ignored (masked in source)."
+  ],
+  "byMode": [
+    {
+      "mode": "Standard Class",
+      "n": 11739,
+      "lateRate": 0.3985,
+      "delayDays": {
+        "n": 11739,
+        "mean": -0.0063,
+        "sd": 1.4291,
+        "min": -2,
+        "p10": -2,
+        "p25": -1,
+        "p50": 0,
+        "p75": 1,
+        "p90": 2,
+        "max": 2
+      },
+      "delayDistribution": {
+        "0": 0.1997,
+        "1": 0.193,
+        "2": 0.2055,
+        "-2": 0.2085,
+        "-1": 0.1934
+      },
+      "scheduledDays": {
+        "n": 11739,
+        "mean": 4,
+        "sd": 0,
+        "min": 4,
+        "p10": 4,
+        "p25": 4,
+        "p50": 4,
+        "p75": 4,
+        "p90": 4,
+        "max": 4
+      }
+    },
+    {
+      "mode": "Second Class",
+      "n": 4012,
+      "lateRate": 0.8096,
+      "delayDays": {
+        "n": 4012,
+        "mean": 2.0274,
+        "sd": 1.4106,
+        "min": 0,
+        "p10": 0,
+        "p25": 1,
+        "p50": 2,
+        "p75": 3,
+        "p90": 4,
+        "max": 4
+      },
+      "delayDistribution": {
+        "0": 0.1904,
+        "1": 0.2041,
+        "2": 0.1989,
+        "3": 0.2006,
+        "4": 0.2059
+      },
+      "scheduledDays": {
+        "n": 4012,
+        "mean": 2,
+        "sd": 0,
+        "min": 2,
+        "p10": 2,
+        "p25": 2,
+        "p50": 2,
+        "p75": 2,
+        "p90": 2,
+        "max": 2
+      }
+    },
+    {
+      "mode": "First Class",
+      "n": 3095,
+      "lateRate": 1,
+      "delayDays": {
+        "n": 3095,
+        "mean": 1,
+        "sd": 0,
+        "min": 1,
+        "p10": 1,
+        "p25": 1,
+        "p50": 1,
+        "p75": 1,
+        "p90": 1,
+        "max": 1
+      },
+      "delayDistribution": {
+        "1": 1
+      },
+      "scheduledDays": {
+        "n": 3095,
+        "mean": 1,
+        "sd": 0,
+        "min": 1,
+        "p10": 1,
+        "p25": 1,
+        "p50": 1,
+        "p75": 1,
+        "p90": 1,
+        "max": 1
+      }
+    },
+    {
+      "mode": "Same Day",
+      "n": 1096,
+      "lateRate": 0.4608,
+      "delayDays": {
+        "n": 1096,
+        "mean": 0.4608,
+        "sd": 0.4987,
+        "min": 0,
+        "p10": 0,
+        "p25": 0,
+        "p50": 0,
+        "p75": 1,
+        "p90": 1,
+        "max": 1
+      },
+      "delayDistribution": {
+        "0": 0.5392,
+        "1": 0.4608
+      },
+      "scheduledDays": {
+        "n": 1096,
+        "mean": 0,
+        "sd": 0,
+        "min": 0,
+        "p10": 0,
+        "p25": 0,
+        "p50": 0,
+        "p75": 0,
+        "p90": 0,
+        "max": 0
+      }
+    }
+  ],
+  "overallLateRate": 0.578,
+  "logisticModel": {
+    "target": "Late_delivery_risk",
+    "baseline": "Standard Class, Europe",
+    "coefficients": {
+      "intercept": -0.4065,
+      "mode_second_class": 1.84425,
+      "mode_first_class": 4.83326,
+      "mode_same_day": 0.23755,
+      "market_usca": 0.02459
+    },
+    "trainingAccuracy": 0.7018,
+    "note": "Fitted in scripts/data-prep/dataco.ts by batch gradient descent. Descriptive only."
+  }
+}

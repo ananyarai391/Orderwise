@@ -1,0 +1,253 @@
+{
+  "dataset": "uci-garment-productivity",
+  "source": {
+    "title": "Productivity Prediction of Garment Employees",
+    "publisher": "UCI Machine Learning Repository",
+    "doi": "10.24432/C51S6D",
+    "url": "https://archive.ics.uci.edu/dataset/597/productivity+prediction+of+garment+employees",
+    "license": "CC BY 4.0",
+    "citation": "Imran, A. A., Rahim, M. S., & Ahmed, T. (2021). Mining the productivity data of the garment industry. International Journal of Business Intelligence and Data Mining. Dataset: UCI ML Repository (2020).",
+    "file": "garments_worker_productivity.csv",
+    "rawRows": 1197,
+    "cleanRows": 1197,
+    "context": "Daily team-level records (Jan–Mar 2015) from one Bangladeshi garment manufacturer. Not ORDERWISE factory data."
+  },
+  "cleaning": [
+    "Department label \"sweing\" corrected to \"sewing\" on 691 rows; trailing spaces trimmed (\"finishing \").",
+    "actual_productivity > 1.0 capped at 1.0 on 37 rows (values marginally above 1 are recording artefacts).",
+    "\"wip\" has missing values (finishing rows). WIP is not used, so no imputation was performed."
+  ],
+  "sewing": {
+    "actualProductivity": {
+      "n": 691,
+      "mean": 0.7218,
+      "sd": 0.1543,
+      "min": 0.2337,
+      "p10": 0.5,
+      "p25": 0.6615,
+      "p50": 0.7506,
+      "p75": 0.8004,
+      "p90": 0.8506,
+      "max": 1
+    },
+    "targetedProductivity": {
+      "n": 691,
+      "mean": 0.724,
+      "sd": 0.102,
+      "min": 0.07,
+      "p10": 0.6,
+      "p25": 0.7,
+      "p50": 0.75,
+      "p75": 0.8,
+      "p90": 0.8,
+      "max": 0.8
+    },
+    "attainmentRatio": {
+      "n": 691,
+      "mean": 1.0036,
+      "sd": 0.2901,
+      "min": 0.3339,
+      "p10": 0.8167,
+      "p25": 1.0001,
+      "p50": 1.0005,
+      "p75": 1.0627,
+      "p90": 1.1428,
+      "max": 7.4692
+    },
+    "attainmentEcdf": [
+      {
+        "x": 0.5,
+        "p": 0.0188
+      },
+      {
+        "x": 0.6,
+        "p": 0.0463
+      },
+      {
+        "x": 0.7,
+        "p": 0.0622
+      },
+      {
+        "x": 0.8,
+        "p": 0.0926
+      },
+      {
+        "x": 0.85,
+        "p": 0.1085
+      },
+      {
+        "x": 0.9,
+        "p": 0.1302
+      },
+      {
+        "x": 0.95,
+        "p": 0.1447
+      },
+      {
+        "x": 1,
+        "p": 0.1795
+      },
+      {
+        "x": 1.05,
+        "p": 0.7366
+      },
+      {
+        "x": 1.1,
+        "p": 0.8452
+      },
+      {
+        "x": 1.2,
+        "p": 0.932
+      },
+      {
+        "x": 1.3,
+        "p": 0.9899
+      }
+    ],
+    "shareBelowTarget": 0.1708,
+    "smv": {
+      "n": 691,
+      "mean": 23.2454,
+      "sd": 6.9765,
+      "min": 10.05,
+      "p10": 12.52,
+      "p25": 18.79,
+      "p50": 22.52,
+      "p75": 28.08,
+      "p90": 30.1,
+      "max": 54.56
+    },
+    "styleChangeEffect": [
+      {
+        "styleChanges": 0,
+        "n": 544,
+        "mean": 0.7478,
+        "sd": 0.1445,
+        "min": 0.2337,
+        "p10": 0.524,
+        "p25": 0.7003,
+        "p50": 0.8,
+        "p75": 0.8006,
+        "p90": 0.9001,
+        "max": 1,
+        "relativeToNoChange": 1
+      },
+      {
+        "styleChanges": 1,
+        "n": 114,
+        "mean": 0.615,
+        "sd": 0.157,
+        "min": 0.2494,
+        "p10": 0.3518,
+        "p25": 0.5008,
+        "p50": 0.6508,
+        "p75": 0.7006,
+        "p90": 0.8001,
+        "max": 0.9708,
+        "relativeToNoChange": 0.8224
+      },
+      {
+        "styleChanges": 2,
+        "n": 33,
+        "mean": 0.6619,
+        "sd": 0.1273,
+        "min": 0.2514,
+        "p10": 0.5002,
+        "p25": 0.601,
+        "p50": 0.7005,
+        "p75": 0.7503,
+        "p90": 0.7902,
+        "max": 0.8211,
+        "relativeToNoChange": 0.8851
+      }
+    ],
+    "teams": [
+      {
+        "team": 1,
+        "days": 56,
+        "meanActual": 0.8133,
+        "belowTargetShare": 0.0536
+      },
+      {
+        "team": 2,
+        "days": 57,
+        "meanActual": 0.7615,
+        "belowTargetShare": 0.1754
+      },
+      {
+        "team": 3,
+        "days": 58,
+        "meanActual": 0.7761,
+        "belowTargetShare": 0.0862
+      },
+      {
+        "team": 4,
+        "days": 59,
+        "meanActual": 0.7306,
+        "belowTargetShare": 0.1017
+      },
+      {
+        "team": 5,
+        "days": 58,
+        "meanActual": 0.6415,
+        "belowTargetShare": 0.3103
+      },
+      {
+        "team": 6,
+        "days": 59,
+        "meanActual": 0.7195,
+        "belowTargetShare": 0.1186
+      },
+      {
+        "team": 7,
+        "days": 55,
+        "meanActual": 0.6547,
+        "belowTargetShare": 0.2909
+      },
+      {
+        "team": 8,
+        "days": 56,
+        "meanActual": 0.6566,
+        "belowTargetShare": 0.2679
+      },
+      {
+        "team": 9,
+        "days": 58,
+        "meanActual": 0.7423,
+        "belowTargetShare": 0.2414
+      },
+      {
+        "team": 10,
+        "days": 57,
+        "meanActual": 0.717,
+        "belowTargetShare": 0.2281
+      },
+      {
+        "team": 11,
+        "days": 59,
+        "meanActual": 0.6762,
+        "belowTargetShare": 0.1695
+      },
+      {
+        "team": 12,
+        "days": 59,
+        "meanActual": 0.7701,
+        "belowTargetShare": 0.0169
+      }
+    ]
+  },
+  "finishing": {
+    "actualProductivity": {
+      "n": 506,
+      "mean": 0.7518,
+      "sd": 0.1953,
+      "min": 0.2358,
+      "p10": 0.4441,
+      "p25": 0.6316,
+      "p50": 0.8059,
+      "p75": 0.9064,
+      "p90": 0.9668,
+      "max": 1
+    }
+  }
+}

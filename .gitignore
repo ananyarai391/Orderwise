@@ -1,0 +1,10 @@
+node_modules
+dist
+data/raw
+.env
+.env.local
+*.log
+*.tsbuildinfo
+.claude/
+# presentation decks are not part of the module code
+presentation/
